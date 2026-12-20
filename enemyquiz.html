@@ -2364,9 +2364,28 @@ function selectSuggestion(index) {
   const stage = currentSuggestList[index];
   if (!stage) return;
 
-  document.getElementById("answer").value = stage.stageName;
+  const input = document.getElementById("answer");
+  const stageName = stage.stageName;
+
+  // 日本語入力の未確定文字を確定させる
+  input.blur();
+
   hideSuggest();
-  document.getElementById("answer").focus();
+
+  // 変換確定後にサジェストの文字列で上書き
+  requestAnimationFrame(() => {
+    input.value = stageName;
+
+    hideSuggest();
+
+    input.focus();
+
+    // カーソルを末尾に移動
+    input.setSelectionRange(
+      stageName.length,
+      stageName.length
+    );
+  });
 }
 
 function hideSuggest() {
